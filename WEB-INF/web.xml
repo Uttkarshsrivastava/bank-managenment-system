@@ -1,0 +1,200 @@
+<web-app>
+<servlet>
+<servlet-name>SignupServlet</servlet-name>
+<servlet-class>SignupServlet</servlet-class>
+</servlet>
+ <servlet-mapping>
+        <servlet-name>SignupServlet</servlet-name>
+        <url-pattern>/SignupServlet</url-pattern>
+    </servlet-mapping>
+ <servlet>
+  <servlet-name>LoginServlet</servlet-name>
+  <servlet-class>LoginServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+  <servlet-name>LoginServlet</servlet-name>
+  <url-pattern>/LoginServlet</url-pattern>
+</servlet-mapping>
+<servlet>
+        <servlet-name>EmployeeEnrollmentServlet</servlet-name>
+        <servlet-class>EmployeeEnrollmentServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>EmployeeEnrollmentServlet</servlet-name>
+        <url-pattern>/EmployeeEnrollmentServlet</url-pattern>
+    </servlet-mapping>
+<servlet>
+    <servlet-name>AddBranchServlet</servlet-name>
+    <servlet-class>newbranch</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AddBranchServlet</servlet-name>
+    <url-pattern>/AddBranchServlet</url-pattern>
+</servlet-mapping>
+    <servlet>
+    <servlet-name>ViewBranchesServlet</servlet-name>
+    <servlet-class>showbranch</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>ViewBranchesServlet</servlet-name>
+    <url-pattern>/ViewBranchesServlet</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>AddEmployeeServlet</servlet-name>
+    <servlet-class>nemploye</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AddEmployeeServlet</servlet-name>
+    <url-pattern>/AddEmployeeServlet</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>ShowEmployeeServlet</servlet-name>
+    <servlet-class>showemploye</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>ShowEmployeeServlet</servlet-name>
+    <url-pattern>/ShowEmployeeServlet</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>AccountServlet</servlet-name>
+    <servlet-class>AccountCreate</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AccountServlet</servlet-name>
+    <url-pattern>/AccountServlet</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>showaccount</servlet-name>
+    <servlet-class>branchaccounts</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>showaccount</servlet-name>
+    <url-pattern>/showaccount</url-pattern>
+</servlet-mapping>
+<servlet>
+        <servlet-name>CreditServlet</servlet-name>
+        <servlet-class>CreditServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>CreditServlet</servlet-name>
+        <url-pattern>/CreditServlet</url-pattern>
+    </servlet-mapping>
+<servlet>
+    <servlet-name>CreditHistoryServlet</servlet-name>
+    <servlet-class>CreditHistoryServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>CreditHistoryServlet</servlet-name>
+    <url-pattern>/CreditHistoryServlet</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>DebitServlet</servlet-name>
+    <servlet-class>DebitServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>DebitServlet</servlet-name>
+    <url-pattern>/DebitServlet</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>DebitHistoryServlet</servlet-name>
+    <servlet-class>DebitHistoryServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>DebitHistoryServlet</servlet-name>
+    <url-pattern>/DebitHistoryServlet</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>TransactionHistoryServlet</servlet-name>
+    <servlet-class>TransactionHistoryServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>TransactionHistoryServlet</servlet-name>
+    <url-pattern>/TransactionHistoryServlet</url-pattern>
+</servlet-mapping>
+<servlet>
+        <servlet-name>ShowAllAccountsServlet</servlet-name>
+        <servlet-class>ShowAllAccountsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ShowAllAccountsServlet</servlet-name>
+        <url-pattern>/ShowAllAccountsServlet</url-pattern>
+    </servlet-mapping>
+<servlet>
+        <servlet-name>LoanServlet</servlet-name>
+        <servlet-class>LoanServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LoanServlet</servlet-name>
+        <url-pattern>/LoanServlet</url-pattern>
+    </servlet-mapping>
+
+
+    <!-- View Loan Requests (Admin) -->
+    <servlet>
+        <servlet-name>ViewLoanServlet</servlet-name>
+        <servlet-class>ViewLoanServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ViewLoanServlet</servlet-name>
+        <url-pattern>/ViewLoanServlet</url-pattern>
+    </servlet-mapping>
+
+
+    <!-- Approve Loan -->
+    <servlet>
+        <servlet-name>ApproveLoanServlet</servlet-name>
+        <servlet-class>ApproveLoanServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ApproveLoanServlet</servlet-name>
+        <url-pattern>/ApproveLoanServlet</url-pattern>
+    </servlet-mapping>
+
+
+    <!-- Loan Status -->
+    <servlet>
+        <servlet-name>LoanStatusServlet</servlet-name>
+        <servlet-class>LoanStatusServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LoanStatusServlet</servlet-name>
+        <url-pattern>/LoanStatusServlet</url-pattern>
+    </servlet-mapping>
+<servlet>
+        <servlet-name>GetReceiverServlet</servlet-name>
+        <servlet-class>GetReceiverServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>GetReceiverServlet</servlet-name>
+        <url-pattern>/GetReceiverServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- TransferServlet -->
+    <servlet>
+        <servlet-name>TransferServlet</servlet-name>
+        <servlet-class>TransferServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TransferServlet</servlet-name>
+        <url-pattern>/TransferServlet</url-pattern>
+    </servlet-mapping>
+   
+       
+</web-app>

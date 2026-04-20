@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debit History</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px;
+            background: #c0392b;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>View Debit History</h2>
+
+<form action="DebitHistoryServlet" method="get">
+    <input type="number" name="accountId" placeholder="Enter Account ID" required>
+    <button type="submit">View History</button>
+</form>
+
+</body>
+</html>

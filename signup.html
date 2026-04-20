@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | SBI Careers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      background-color: #fff;
+    }
+
+    /* ======== SBI HEADER ======== */
+    .sbi-header {
+      width: 100%;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    /* --- Top Logo Row --- */
+    .sbi-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 40px;
+    }
+
+    .sbi-logo-row img {
+      height: 40px;
+    }
+
+    .sbi-logo-row .bank-name {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #0b3c8a;
+    }
+
+    /* --- Careers Bar --- */
+    .career-bar {
+      background: #4B0082;
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 40px;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-btn {
+      background: #FFD600;
+      color: #000;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .contact-btn:hover {
+      background: #ffea00;
+    }
+
+    /* --- Navigation Bar --- */
+    .sbi-navbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 40px;
+      background: #fff;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 40px;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 5px 0;
+      transition: color 0.3s ease;
+    }
+
+    /* --- Hover underline animation --- */
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0%;
+      background-color: #0b3c8a;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .nav-links li a:hover {
+      color: #0b3c8a;
+    }
+
+    .nav-links li a:hover::after {
+      width: 100%;
+    }
+
+    @media (max-width: 850px) {
+      .sbi-navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .career-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .contact-btn {
+        margin-top: 8px;
+      }
+    }
+
+    /* ====== PAGE BODY ====== */
+    .container {
+      display: flex;
+      height: calc(100vh - 200px);
+      width: 100%;
+    }
+
+    .left-panel {
+      flex: 1;
+      background: linear-gradient(135deg, #00c853, #009624);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .left-panel h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .left-panel p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      max-width: 300px;
+    }
+
+    .login-btn {
+      background: white;
+      color: #009624;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: #e0f2f1;
+    }
+
+    .right-panel {
+      flex: 1;
+      background: white;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right-panel h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #0b3c8a;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-field {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-field i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #0b3c8a;
+    }
+
+    .input-field input {
+      width: 100%;
+      padding: 12px 15px 12px 40px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .input-field input:focus {
+      border-color: #0b3c8a;
+      outline: none;
+    }
+
+    .terms {
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .terms input {
+      margin-right: 8px;
+    }
+
+    button[type="submit"] {
+      background: linear-gradient(135deg, #0b3c8a, #07285c);
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .left-panel, .right-panel {
+        flex: none;
+        width: 100%;
+        height: auto;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== SBI HEADER SECTION START ===== -->
+  <header class="sbi-header">
+    <div class="sbi-logo-row">
+      <img src="https://1000logos.net/wp-content/uploads/2018/03/SBI-Logo.jpg" alt="SBI Logo">
+      <span class="bank-name">State Bank of India</span>
+    </div>
+
+    <div class="career-bar">
+      <span>CAREERS</span>
+      <button class="contact-btn">CONTACT US</button>
+    </div>
+
+    <nav class="sbi-navbar">
+      <ul class="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="#">JOIN SBI</a></li>
+        <li><a href="Login.html">LOGIN</a></li>
+        <li><a href="#">WHY SBI</a></li>
+        <li><a href="#">LIFE AT SBI</a></li>
+        <li><a href="#">THE SBI STORY</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- ===== SBI HEADER SECTION END ===== -->
+
+  <!-- ===== MAIN PAGE BODY ===== -->
+  <div class="container">
+    <div class="left-panel">
+      <h1>Welcome!</h1>
+      <p>If you already have an account with us let's sign in to see something awesome!</p>
+      <a href="Login.html" class="login-btn">Use your existing account</a>
+    </div>
+
+    <div class="right-panel">
+      <h2>Create Account</h2>
+      <form action="SignupServlet" method="post">
+        <div class="input-field">
+          <i class="fas fa-user"></i>
+         <input type="text" name="name" placeholder="Username" required />
+
+        </div>
+        <div class="input-field">
+          <i class="fas fa-lock"></i>
+          <input type="password" name="password" placeholder="Create Password" required />
+        </div>
+        <div class="input-field">
+          <i class="fas fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required />
+        </div>
+        <div class="input-field">
+          <i class="fas fa-phone"></i>
+          <input type="tel" name="contact" placeholder="Contact Number" required />
+        </div>
+
+        <label class="terms">
+          <input type="checkbox" required /> I agree to Terms of Use & Privacy policy.
+        </label>
+
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

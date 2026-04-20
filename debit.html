@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debit Amount</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #dfe9f3, #ffffff);
+        }
+
+        /* Header */
+        .header {
+            background-color: #c0392b;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* Container */
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #c0392b;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        input:focus {
+            border-color: #c0392b;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #c0392b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #922b21;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    🏦 SBI - Bank Debit Service
+</div>
+
+<div class="container">
+    <h2>Debit Amount</h2>
+
+    <form action="DebitServlet" method="post">
+
+        <label>Account ID</label>
+        <input type="number" name="accountId" placeholder="Enter Account ID" required>
+
+        <label>Amount</label>
+        <input type="number" name="amount" placeholder="Enter Amount" required min="1">
+
+        <button type="submit">Debit Now</button>
+    </form>
+
+    <div class="footer">
+        Secure Transaction 🔒
+    </div>
+</div>
+
+</body>
+</html>

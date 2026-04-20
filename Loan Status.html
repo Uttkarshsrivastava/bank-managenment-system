@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Check Loan Status</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f4f6f9;
+text-align:center;
+margin-top:120px;
+}
+
+.container{
+background:white;
+width:350px;
+margin:auto;
+padding:30px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+border-radius:10px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#0a3d62;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#145a86;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Check Loan Status</h2>
+
+<form action="LoanStatusServlet" method="get">
+
+<input type="number" name="accountId" placeholder="Enter Account ID" required>
+
+<button type="submit">Check Status</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBI Bank Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+:root {
+--primary-red: #C62828;
+--primary-dark: #37474F;
+--secondary-bg: #F8F9FA;
+--sidebar-width: 250px;
+--icon-spacing-area: 35px;
+}
+
+body {
+overflow-x: hidden;
+background-color: var(--secondary-bg);
+font-family: 'Poppins', sans-serif;
+margin: 0;
+padding-top: 60px;
+}
+
+.wrapper-flex { display: flex; }
+
+/* NAVBAR */
+.top-navbar-red {
+background-color: var(--primary-red);
+height: 60px;
+color: white;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 30px;
+position: fixed;
+top: 0;
+width: 100%;
+z-index: 1002;
+}
+
+.top-navbar-red .navbar-brand {
+color: white !important;
+font-weight: 700;
+display: flex;
+align-items: center;
+}
+
+.top-navbar-red .navbar-brand img {
+height: 30px;
+margin-right: 12px;
+}
+
+.top-navbar-red .btn {
+border: 1px solid white;
+color: white;
+}
+
+/* SIDEBAR */
+.sidebar-wrapper {
+min-width: var(--sidebar-width);
+max-width: var(--sidebar-width);
+height: 100vh;
+position: sticky;
+top: 60px;
+background: white;
+}
+
+.sidebar-profile {
+background: linear-gradient(135deg, var(--primary-red), #B71C1C);
+padding: 25px;
+color: white;
+text-align: center;
+}
+
+.main-nav-label {
+padding: 15px;
+font-size: 12px;
+font-weight: bold;
+color: gray;
+}
+
+.sidebar-menu .list-group-item {
+display: flex;
+align-items: center;
+justify-content: space-between;
+border: none;
+}
+
+.sidebar-menu .list-group-item i {
+margin-right: 10px;
+}
+
+.sidebar-menu .active {
+background: #FFEBEE;
+color: red;
+}
+
+/* CONTENT */
+.page-content-wrapper {
+width: 100%;
+padding: 30px;
+}
+
+.dashboard-header {
+font-size: 24px;
+font-weight: bold;
+margin-bottom: 20px;
+}
+
+/* CARDS */
+.info-link {
+text-decoration: none;
+display: block;
+}
+
+.info-card {
+height: 100px;
+padding: 15px;
+color: white;
+border-radius: 8px;
+transition: 0.3s;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.info-card:hover {
+transform: translateY(-5px);
+}
+
+.info-card h2 {
+margin: 0;
+font-size: 22px;
+}
+
+.info-card p {
+margin: 0;
+font-size: 12px;
+}
+
+.card-red { background: #C62828; }
+.card-blue { background: #1565C0; }
+.card-green { background: #2E7D32; }
+.card-orange { background: #E65100; }
+.card-teal { background: #00838F; }
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="top-navbar-red">
+<h5 class="navbar-brand">
+<img src="https://1000logos.net/wp-content/uploads/2018/03/SBI-Logo.jpg">
+STATE BANK OF INDIA
+</h5>
+
+<div>
+<button class="btn btn-sm"><i class="fas fa-envelope"></i> Contact</button>
+<button class="btn btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+</div>
+
+<div class="d-flex wrapper-flex">
+
+<!-- SIDEBAR -->
+<div class="sidebar-wrapper">
+
+<div class="sidebar-profile">
+<div class="mb-2">
+<span class="badge bg-white text-dark">Profile Pic</span>
+</div>
+<h6>Uttkarsh Srivastava</h6>
+<small>Super Admin | STATE BANK OF INDIA</small>
+</div>
+
+<span class="main-nav-label">MAIN DASHBOARD</span>
+
+<div class="list-group sidebar-menu">
+
+<a href="#" class="list-group-item active"><i class="fas fa-home"></i> Home</a> 
+            <a href="vb.html" class="list-group-item"><i class="fas fa-user-tie"></i> Manage Employees <i class="fas fa-plus float-end"></i></a>
+            <a href="#" class="list-group-item"><i class="fas fa-credit-card"></i> Manage Accounts <i class="fas fa-plus float-end"></i></a>
+            <a href="#" class="list-group-item"><i class="fas fa-sync-alt"></i> Account Operations<i class="fas fa-plus float-end"></i></a> 
+            <a href="#" class="list-group-item"><i class="fas fa-search"></i> Account Queries <i class="fas fa-plus float-end"></i></a>
+            <a href="#" class="list-group-item"><i class="fas fa-university"></i> Bank Balance <i class="fas fa-plus float-end"></i></a>
+            <a href="#" class="list-group-item"><i class="fas fa-user-circle"></i> Account Profile <i class="fas fa-plus float-end"></i></a>
+            <a href="#" class="list-group-item"><i class="fas fa-key"></i> Change Passwrd<i class="fas fa-plus float-end"></i></a> 
+</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-content-wrapper">
+
+<div class="dashboard-header">Admin Dashboard Overview</div>
+
+<div class="row g-3">
+
+<div class="col-md-3">
+<a href="admin_requests.html" class="info-link">
+<div class="info-card card-red">
+<div>
+<h2>0</h2>
+<p>DEBIT CARD</p>
+</div>
+<i class="fas fa-credit-card"></i>
+</div>
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="manage-employees.html" class="info-link">
+<div class="info-card card-blue">
+<div>
+<h2>0</h2>
+<p>EMPLOYEES</p>
+</div>
+<i class="fas fa-user-tie"></i>
+</div>
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="branchmanage.html" class="info-link">
+<div class="info-card card-blue">
+<p>BRANCHES</p>
+<i class="fas fa-university"></i>
+</div>
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="current-accounts.html" class="info-link">
+<div class="info-card card-red">
+<div>
+<h2>0</h2>
+<p>CURRENT ACCOUNTS</p>
+</div>
+<i class="fas fa-coins"></i>
+</div>
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="All accounts.html" class="info-link">
+<div class="info-card card-green">
+<div>
+<h2>0</h2>
+<p>SAVING ACCOUNTS</p>
+</div>
+<i class="fas fa-piggy-bank"></i>
+</div>
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="bank-balance.html" class="info-link">
+<div class="info-card card-orange">
+<div>
+<h2>0</h2>
+<p>BANK BALANCE</p>
+</div>
+<i class="fas fa-landmark"></i>
+</div>
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="deposit.html" class="info-link">
+<div class="info-card card-teal">
+<div>
+<h2>0</h2>
+<p>DEPOSIT MONEY</p>
+</div>
+<i class="fas fa-money-bill-wave"></i>
+</div>
+</a>
+</div>
+
+<div class="col-md-3">
+<a href="Admin Loan Panel.html" class="info-link">
+<div class="info-card card-teal">
+<div>
+<h2>0</h2>
+<p>LOANS</p>
+</div>
+<i class="fas fa-hand-holding-usd"></i>
+</div>
+</a>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

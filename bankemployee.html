@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Dashboard | Banking System</title>
+
+<style>
+
+:root {
+--primary-blue:#1a73e8;
+--light-bg:#f4f6f9;
+--sidebar-bg:#ffffff;
+--card-bg:#ffffff;
+--border-color:#e0e0e0;
+--text-dark:#2c3e50;
+--text-muted:#6c757d;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:var(--light-bg);
+display:flex;
+}
+
+
+
+.sidebar{
+width:240px;
+height:100vh;
+background:white;
+border-right:1px solid var(--border-color);
+padding:20px;
+position:fixed;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+color:var(--primary-blue);
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin-bottom:10px;
+text-decoration:none;
+color:var(--text-dark);
+border-radius:6px;
+}
+
+.sidebar a:hover{
+background:var(--primary-blue);
+color:white;
+}
+
+
+
+.main{
+margin-left:240px;
+padding:40px;
+width:100%;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.header h1{
+color:var(--text-dark);
+}
+
+#welcomeUser{
+font-weight:bold;
+color:#003366;
+}
+
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+border:1px solid var(--border-color);
+}
+
+.card h3{
+color:var(--primary-blue);
+margin-bottom:10px;
+}
+
+.card button{
+background:var(--primary-blue);
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+
+
+.form-container{
+display:none;
+width:600px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.form-container h2{
+text-align:center;
+color:#003366;
+margin-bottom:20px;
+}
+
+label{
+font-weight:bold;
+}
+
+input,select,textarea{
+width:100%;
+padding:8px;
+margin:8px 0 15px;
+border:1px solid #ccc;
+border-radius:4px;
+}
+
+.submit-btn{
+width:100%;
+padding:10px;
+background:#003366;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+<script>
+
+function showDashboard(){
+document.getElementById("dashboard").style.display="block";
+document.getElementById("accountForm").style.display="none";
+}
+
+function showAccountForm(){
+document.getElementById("dashboard").style.display="none";
+document.getElementById("accountForm").style.display="block";
+}
+
+</script>
+
+</head>
+
+<body>
+
+
+
+<div class="sidebar">
+<h2>Bank Employee</h2>
+
+<a href="#" onclick="showDashboard()">Dashboard</a>
+<a href="#">Loan Request</a>
+<a href="#" onclick="showAccountForm()">Account Opening</a>
+<a href="credit.html">Credit</a>
+<a href="debit.html">Debit</a>
+<a href="#">Profile</a>
+<a href="Login.html">Logout</a>
+
+</div>
+
+<div class="main">
+
+
+<div class="header">
+<h1>Employee Dashboard</h1>
+<div id="welcomeUser">Welcome</div>
+</div>
+
+
+
+<div id="dashboard">
+
+<div class="grid">
+
+<div class="card">
+<h3>Loan Request</h3>
+<p>Process customer loan applications.</p>
+<button>Open Module</button>
+</div>
+
+<div class="card">
+<h3>Account Opening</h3>
+<p>Create new bank accounts.</p>
+<button onclick="showAccountForm()">Open Module</button>
+</div>
+
+<div class="card">
+<h3>Debit & Credit</h3>
+<p>Deposit and withdrawal operations.</p>
+<button>Open Module</button>
+</div>
+
+</div>
+
+</div>
+
+
+
+
+<div id="accountForm" class="form-container">
+
+<h2>Bank Account Opening Form</h2>
+
+<form action="AccountServlet" method="post">
+
+<label>Full Name</label>
+<input type="text" name="fullname" required>
+
+<label>Date of Birth</label>
+<input type="date" name="dob" required>
+
+<label>Gender</label>
+<select name="gender">
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Email</label>
+<input type="email" name="email">
+
+<label>Mobile Number</label>
+<input type="text" name="mobile" required>
+
+<label>Address</label>
+<textarea name="address"></textarea>
+
+<label>Account Type</label>
+<select name="account_type">
+<option value="">Select Account Type</option>
+<option>Saving</option>
+<option>Current</option>
+</select>
+
+<label>Initial Deposit</label>
+<input type="number" name="deposit">
+
+<label>Branch</label>
+<select name="branch">
+<option value="">Select Branch</option>
+<option value="Lucknow">Lucknow</option>
+<option value="Delhi">Delhi</option>
+<option value="Kanpur">Kanpur</option>
+<option value="Mumbai">Mumbai</option>
+<option value="Meerut">Meerut</option>
+</select>
+
+<button type="submit" class="submit-btn">Open Account</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+
+if(name){
+document.getElementById("welcomeUser").innerText="Welcome, "+name;
+}
+
+</script>
+
+</body>
+</html>

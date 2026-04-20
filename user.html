@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SBI | Digital Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+/* LIGHT THEME COLORS */
+
+--dark-blue:#f4f6f9;
+--sidebar-dark:#ffffff;
+--card-dark:#ffffff;
+
+--accent-yellow:#ffb300;
+--accent-purple:#381c62;
+
+--text-light:#2c3e50;
+--text-muted:#7f8c8d;
+
+--success-green:#27ae60;
+--danger-red:#e74c3c;
+
+--orange:#a0522d;
+
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+
+background-color:var(--dark-blue);
+color:var(--text-light);
+display:flex;
+min-height:100vh;
+
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+width:250px;
+background-color:var(--sidebar-dark);
+padding:20px;
+display:flex;
+flex-direction:column;
+box-shadow:2px 0 5px rgba(0,0,0,0.1);
+position:fixed;
+height:100vh;
+
+}
+
+.sbi-logo-container{
+display:flex;
+align-items:center;
+margin-bottom:30px;
+}
+
+.sbi-logo-container img{
+width:30px;
+margin-right:10px;
+}
+
+.profile-card{
+display:flex;
+flex-direction:column;
+align-items:center;
+margin-bottom:30px;
+}
+
+.profile-card img{
+width:70px;
+height:70px;
+border-radius:50%;
+margin-bottom:10px;
+border:3px solid var(--accent-yellow);
+}
+
+.nav-links a{
+
+display:flex;
+align-items:center;
+padding:12px;
+text-decoration:none;
+color:var(--text-muted);
+border-radius:8px;
+margin-bottom:8px;
+
+}
+
+.nav-links a:hover{
+background:#f1f1f1;
+color:#000;
+}
+
+/* MAIN */
+
+.main-content{
+
+margin-left:250px;
+flex-grow:1;
+padding:30px;
+
+}
+
+.dashboard-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.account-select button{
+
+background:var(--accent-yellow);
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+/* GRID */
+
+.dashboard-grid{
+
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+
+}
+
+.left-column{
+display:flex;
+flex-direction:column;
+gap:30px;
+}
+
+.right-column{
+display:flex;
+flex-direction:column;
+gap:30px;
+}
+
+/* CARD */
+
+.card-container{
+
+background:var(--card-dark);
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+}
+
+.balance-section h1{
+font-size:2.5rem;
+}
+
+.finance-card{
+
+border-radius:10px;
+padding:15px;
+color:white;
+
+}
+
+.income-card{background:#e74c3c;}
+.expense-card{background:#a0522d;}
+.saving-card{background:#381c62;}
+
+.financial-record-grid{
+
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+
+}
+
+.dynamic-placeholder{
+
+height:150px;
+display:flex;
+justify-content:center;
+align-items:center;
+color:var(--text-muted);
+background:#fafafa;
+border:1px dashed #ccc;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="sbi-logo-container">
+
+<img src="https://1000logos.net/wp-content/uploads/2018/03/SBI-Logo.jpg">
+
+<span>SBI Digital</span>
+
+</div>
+
+<div class="profile-card">
+
+<img src="https://i.imgur.com/8Q9jT6t.png">
+
+<h3 id="username">User</h3>
+
+<p>SBI Customer</p>
+
+</div>
+
+<div class="nav-links">
+
+<a href="#"><i class="fas fa-home"></i> Overview</a>
+<a href="transaction.html">Transaction History</a>
+<a href="card_request.html"><i class="far fa-credit-card"></i> Cards</a>
+<a href="Transfer.html"><i class="fas fa-exchange-alt"></i> Payments</a>
+<a href="Loan.html"><i class="fas fa-exchange-alt"></i>Loans</a>
+<a href="Loan Status.html"><i class="fas fa-exchange-alt"></i>Loans Status</a>
+<a href="card_history_form.html"><i class="far fa-credit-card"></i> Cards Status</a>
+
+</div>
+
+</div>
+
+
+<div class="main-content">
+
+<div class="dashboard-header">
+
+<h1 id="welcomeText">Hello 👋</h1>
+
+<div class="account-select">
+
+<button>Choose Account</button>
+
+</div>
+
+</div>
+
+
+<div class="dashboard-grid">
+
+<div class="left-column">
+
+<div class="card-container">
+
+<div class="balance-section">
+
+<h1 id = "balancetext">My account Balance </h1>
+
+<span>Live balance will appear here</span>
+
+</div>
+
+
+<script>
+
+/* GET USER NAME FROM URL */
+
+const params=new URLSearchParams(window.location.search);
+
+const name=params.get("name");
+
+if(name)
+{
+
+document.getElementById("username").innerText=name;
+
+document.getElementById("welcomeText").innerText="Hello, "+name+" 👋";
+}
+const param=new URLSearchParams(window.location.search);
+
+const bal=param.get("bal");
+if(bal)
+{
+    document.getElementById("username").innerText=name;
+
+document.getElementById("balancetext").innerText="My account Balance , "+bal+"";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loan Application</title>
+
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(to right,#e3f2fd,#ffffff);
+}
+
+.header{
+background:#0a3d62;
+color:white;
+text-align:center;
+padding:15px;
+font-size:22px;
+}
+
+.container{
+width:420px;
+margin:60px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+color:#0a3d62;
+}
+
+label{
+font-weight:600;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0a3d62;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#145a86;
+}
+
+.footer{
+text-align:center;
+margin-top:10px;
+font-size:13px;
+color:gray;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+🏦 Bank Loan Service
+</div>
+
+<div class="container">
+
+<h2>Loan Application Form</h2>
+
+<form action="LoanServlet" method="post">
+
+<label>Account ID</label>
+<input type="number" name="accountId" placeholder="Enter Account ID" required>
+
+<label>Full Name</label>
+<input type="text" name="name" placeholder="Enter Full Name" required>
+
+<label>Loan Type</label>
+<select name="loanType">
+<option>Home Loan</option>
+<option>Car Loan</option>
+<option>Education Loan</option>
+<option>Personal Loan</option>
+</select>
+
+<label>Loan Amount</label>
+<input type="number" name="amount" placeholder="Enter Loan Amount" required>
+
+<label>Monthly Income</label>
+<input type="number" name="income" placeholder="Enter Monthly Income" required>
+
+<label>Loan Duration (Years)</label>
+<input type="number" name="duration" placeholder="Enter Years" required>
+
+<button type="submit">Apply Loan</button>
+
+</form>
+
+<div class="footer">
+Secure Banking System
+</div>
+
+</div>
+
+</body>
+</html>
